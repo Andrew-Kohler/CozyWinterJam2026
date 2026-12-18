@@ -6,13 +6,16 @@ public class PlayerControls : MonoBehaviour
 {
     public JamInputSystem jamInputSystem;
 
-
     private InputAction _scrollRight;
     public InputAction ScrollRight => _scrollRight;
     private InputAction _scrollLeft;
     public InputAction ScrollLeft => _scrollLeft;
     private InputAction _combineToys;
     public InputAction CombineToys => _combineToys;
+    private InputAction _shootPresent;
+    public InputAction ShootPresent => _shootPresent;
+    private InputAction _followMouse;
+    public InputAction FollowMouse => _followMouse;
 
     private void Awake()
     {
@@ -29,11 +32,10 @@ public class PlayerControls : MonoBehaviour
         _scrollLeft.Enable();
         _combineToys = jamInputSystem.UI.CreateToy;
         _combineToys.Enable();
+        _shootPresent = jamInputSystem.Player.ShootPresent;
+        _shootPresent.Enable();
+        _followMouse = jamInputSystem.Player.MouseTrack;
+        _followMouse.Enable();
     }
 
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }

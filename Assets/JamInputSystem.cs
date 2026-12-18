@@ -101,6 +101,16 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""initialStateCheck"": false,
                     ""priority"": 0
+                },
+                {
+                    ""name"": ""MouseTrack"",
+                    ""type"": ""Value"",
+                    ""id"": ""70d301a9-9e8c-4584-9faa-12425e2e2725"",
+                    ""expectedControlType"": ""Vector2"",
+                    ""processors"": """",
+                    ""interactions"": """",
+                    ""initialStateCheck"": true,
+                    ""priority"": 0
                 }
             ],
             ""bindings"": [
@@ -112,6 +122,17 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
                     ""processors"": """",
                     ""groups"": """",
                     ""action"": ""ShootPresent"",
+                    ""isComposite"": false,
+                    ""isPartOfComposite"": false
+                },
+                {
+                    ""name"": """",
+                    ""id"": ""40612102-d77f-4488-8c6e-f1f7fcaf5ebf"",
+                    ""path"": ""<Mouse>/position"",
+                    ""interactions"": """",
+                    ""processors"": """",
+                    ""groups"": """",
+                    ""action"": ""MouseTrack"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 }
@@ -266,6 +287,7 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
         // Player
         m_Player = asset.FindActionMap("Player", throwIfNotFound: true);
         m_Player_ShootPresent = m_Player.FindAction("ShootPresent", throwIfNotFound: true);
+        m_Player_MouseTrack = m_Player.FindAction("MouseTrack", throwIfNotFound: true);
         // UI
         m_UI = asset.FindActionMap("UI", throwIfNotFound: true);
         m_UI_ScrollLeft = m_UI.FindAction("ScrollLeft", throwIfNotFound: true);
@@ -353,6 +375,7 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
     private readonly InputActionMap m_Player;
     private List<IPlayerActions> m_PlayerActionsCallbackInterfaces = new List<IPlayerActions>();
     private readonly InputAction m_Player_ShootPresent;
+    private readonly InputAction m_Player_MouseTrack;
     /// <summary>
     /// Provides access to input actions defined in input action map "Player".
     /// </summary>
@@ -368,6 +391,10 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
         /// Provides access to the underlying input action "Player/ShootPresent".
         /// </summary>
         public InputAction @ShootPresent => m_Wrapper.m_Player_ShootPresent;
+        /// <summary>
+        /// Provides access to the underlying input action "Player/MouseTrack".
+        /// </summary>
+        public InputAction @MouseTrack => m_Wrapper.m_Player_MouseTrack;
         /// <summary>
         /// Provides access to the underlying input action map instance.
         /// </summary>
@@ -397,6 +424,9 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
             @ShootPresent.started += instance.OnShootPresent;
             @ShootPresent.performed += instance.OnShootPresent;
             @ShootPresent.canceled += instance.OnShootPresent;
+            @MouseTrack.started += instance.OnMouseTrack;
+            @MouseTrack.performed += instance.OnMouseTrack;
+            @MouseTrack.canceled += instance.OnMouseTrack;
         }
 
         /// <summary>
@@ -411,6 +441,9 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
             @ShootPresent.started -= instance.OnShootPresent;
             @ShootPresent.performed -= instance.OnShootPresent;
             @ShootPresent.canceled -= instance.OnShootPresent;
+            @MouseTrack.started -= instance.OnMouseTrack;
+            @MouseTrack.performed -= instance.OnMouseTrack;
+            @MouseTrack.canceled -= instance.OnMouseTrack;
         }
 
         /// <summary>
@@ -641,6 +674,13 @@ public partial class @JamInputSystem: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnShootPresent(InputAction.CallbackContext context);
+        /// <summary>
+        /// Method invoked when associated input action "MouseTrack" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// </summary>
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />
+        /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
+        void OnMouseTrack(InputAction.CallbackContext context);
     }
     /// <summary>
     /// Interface to implement callback methods for all input action callbacks associated with input actions defined by "UI" which allows adding and removing callbacks.
