@@ -9,11 +9,11 @@ public enum ToyType
 }
 
 [Serializable]
-public class Toy
+public class Toy: MonoBehaviour
 {
     [SerializeField] private ToyType type;
     [SerializeField] public int _ID = -1;
-    [SerializeField] private Image _image;
+    [SerializeField] public Sprite _image;
     [SerializeField] private string _name;
 
 }
