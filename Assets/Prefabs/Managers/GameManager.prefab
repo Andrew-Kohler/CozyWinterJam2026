@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 7147836259862036736}
   - component: {fileID: 1579677928571116274}
   - component: {fileID: 1330974600049779414}
+  - component: {fileID: 6062378264756266495}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -60,3 +61,34 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ae2a1e3f5f739c94fa65111eaa2251b1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerControls
+--- !u!114 &6062378264756266495
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4582106108495023311}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a602e25cf81546040833534fa4c81949, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CombinedToyManager
+  _combinedToys:
+  - key: 00
+    value: {fileID: 21300000, guid: 20fc38bf82c8a194a9b17a68ed2dde1a, type: 3}
+  - key: 01
+    value: {fileID: 21300000, guid: 31f9584863e8a8146897e7459faf8c0f, type: 3}
+  - key: 02
+    value: {fileID: 21300000, guid: 9ce8028d4220af34b9695a52bc44f590, type: 3}
+  - key: 10
+    value: {fileID: 21300000, guid: 81c47e36988e24c4e8ae313b42709414, type: 3}
+  - key: 11
+    value: {fileID: 21300000, guid: 9b10adad3b717c946a973f27edda8962, type: 3}
+  - key: 12
+    value: {fileID: 21300000, guid: 74fadb9564af6a84991668878d9483ef, type: 3}
+  - key: 20
+    value: {fileID: 21300000, guid: ffcdd8409e3697940ba87d47840a17c9, type: 3}
+  - key: 22
+    value: {fileID: 21300000, guid: 724d46d8a89b04b4ba0d5423d59ad543, type: 3}
+  - key: 21
+    value: {fileID: 21300000, guid: d36b038695e509842b331d1a04b2e56b, type: 3}

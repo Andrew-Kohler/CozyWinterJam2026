@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &176182016 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4651251205701708979, guid: 6b17a27c54228134a8f84ff303480cb7, type: 3}
+  m_PrefabInstance: {fileID: 493829495}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b03b5a2c0141d4bb739331037c4550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISwap
 --- !u!1 &485535452
 GameObject:
   m_ObjectHideFlags: 0
@@ -295,6 +306,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 6b17a27c54228134a8f84ff303480cb7, type: 3}
+--- !u!114 &669627228 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4743837468829250245, guid: 6b17a27c54228134a8f84ff303480cb7, type: 3}
+  m_PrefabInstance: {fileID: 493829495}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 07b03b5a2c0141d4bb739331037c4550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UISwap
 --- !u!1 &694701099
 GameObject:
   m_ObjectHideFlags: 0
@@ -984,6 +1006,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 1579677928571116274, guid: 671bb635371bf884ca556e5e987939d5, type: 3}
+      propertyPath: _alienToySelect
+      value: 
+      objectReference: {fileID: 176182016}
+    - target: {fileID: 1579677928571116274, guid: 671bb635371bf884ca556e5e987939d5, type: 3}
+      propertyPath: _humanToySelect
+      value: 
+      objectReference: {fileID: 669627228}
     - target: {fileID: 4582106108495023311, guid: 671bb635371bf884ca556e5e987939d5, type: 3}
       propertyPath: m_Name
       value: GameManager
