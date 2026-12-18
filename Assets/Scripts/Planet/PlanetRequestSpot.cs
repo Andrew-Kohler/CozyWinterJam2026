@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using Unity.Mathematics;
 using System.Collections.Generic;
 using System;
+using UnityEngine.Splines;
 
 public class PlanetRequestSpot : MonoBehaviour
 {
@@ -19,21 +20,24 @@ public class PlanetRequestSpot : MonoBehaviour
 
     void Start()
     {
-        
+        ConfigureRequestOnSpawn();
     }
 
     // Update is called once per frame
     void Update()
     {
         ScaleAndRotateRequestBubble();
+
+        //split.SetKnot(0, )
     }
 
     private void ConfigureRequestOnSpawn()
     {
+
         int humanID = UnityEngine.Random.Range(0, 2);
         int alienID = UnityEngine.Random.Range(0, 2);
         requestedCombinedID = humanID.ToString() + alienID.ToString();
-        //requestedToyImage.sprite = ..
+        requestedToyImage.sprite = FindAnyObjectByType<CombinedToyManager>()._combinedToys[requestedCombinedID];
     }
 
     private void ScaleAndRotateRequestBubble()
@@ -45,7 +49,7 @@ public class PlanetRequestSpot : MonoBehaviour
         requestedToyBubble.localScale = new Vector3((float)bubbleScale, (float)bubbleScale);
 
         // Does the same with rotation, but accounts for direction (left/right)
-        double bubbleRot = math.remap(-10, 10, -90, 90, xPosRefPoint.position.x);
+        double bubbleRot = math.remap(-10, 10, -70, 70, xPosRefPoint.position.x);
         requestedToyBubble.localEulerAngles = new Vector3(0.0f, 0.0f, (float)bubbleRot);
     }
 }
