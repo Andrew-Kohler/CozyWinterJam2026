@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 public class SelectionManager : MonoBehaviour
@@ -12,6 +13,10 @@ public class SelectionManager : MonoBehaviour
 
     private PlayerControls _playerControls;
 
+    public delegate void OnPresentCreated(string ID);
+    [NoAutoStaticsCleanup]
+    public static event OnPresentCreated onPresentCreated;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -19,6 +24,9 @@ public class SelectionManager : MonoBehaviour
         _playerControls = FindAnyObjectByType<PlayerControls>();
     }
 
+    /// <summary>
+    /// Combine currently selected toys
+    /// </summary>
     public void CombineObjects()
     {
         // if either toy (human or alien) is not selected, ignore request
@@ -42,19 +50,28 @@ public class SelectionManager : MonoBehaviour
         // make id
         _combinedID = _humanToySelect.currentSelection._ID.ToString() + _alienToySelect.currentSelection._ID.ToString();
 
-        CheckCombos(_combinedID);
+        CheckAndDisplayCombo(_combinedID);
 
     }
 
-    public void CheckCombos(string ID)
+    /// <summary>
+    /// Ensure combined toys are valid and display them on screen
+    /// </summary>
+    /// <param name="ID"></param>
+    public void CheckAndDisplayCombo(string ID)
     {
         CombinedToyManager._combinedToys.TryGetValue(ID, out Sprite sprite);
 
         if (sprite != null)
         {
-            // display sprite on screen and 
-            Debug.Log(sprite.name);
+            // display sprite on screen 
+            Debug.Log(_humanToySelect.currentSelection._ID + " + " + _alienToySelect.currentSelection._ID + " = " + ID);
+
+            onPresentCreated(ID);
+
+            // TODO: display present on screen
         }
+
     }
 
     private void Update()

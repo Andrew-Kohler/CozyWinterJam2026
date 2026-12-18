@@ -4,7 +4,7 @@ using System.Collections.Generic;
 
 public class PlayerControls : MonoBehaviour
 {
-    public JamInputSystem jamInputSystem;
+    private JamInputSystem jamInputSystem; 
 
     private InputAction _scrollRight;
     public InputAction ScrollRight => _scrollRight;
