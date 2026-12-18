@@ -4,6 +4,7 @@ using Unity.Mathematics;
 using System.Collections.Generic;
 using System;
 using UnityEngine.Splines;
+using Unity.Scripting.LifecycleManagement;
 
 public class PlanetRequestSpot : MonoBehaviour
 {
@@ -21,8 +22,10 @@ public class PlanetRequestSpot : MonoBehaviour
     private string requestedCombinedID;
 
     public delegate void OnRequestFulfilled(int points);
+    [NoAutoStaticsCleanup]
     public static event OnRequestFulfilled onRequestFulfilled;
     public delegate void OnRequestFailed();
+    [NoAutoStaticsCleanup]
     public static event OnRequestFailed onRequestFailed;
 
     void Start()

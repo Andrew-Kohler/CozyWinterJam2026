@@ -57,7 +57,11 @@ public class ScoreManager : MonoBehaviour
                 ++currentMultiplier;
             }
             comboDurationLeft = secondsForCombo;
-
+        }
+        else if(currentMultiplier > 1)
+        {
+            comboDurationLeft = secondsForCombo;
+            ++currentMultiplier;
         }
 
         currentScore += points * currentMultiplier;
