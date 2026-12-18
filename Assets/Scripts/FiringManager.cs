@@ -20,12 +20,12 @@ public class FiringManager : MonoBehaviour
 
             if (Physics.Raycast(ray, out hit))
             {
-                Transform objectHit = hit.transform;
+                Debug.Log(hit.collider.name);
                 GameObject newProjectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
                 // If we hit a target...
                 if(hit.transform.CompareTag("Target"))
                 {
-
+                    newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint);
                 }
 
                 // Otherwise...

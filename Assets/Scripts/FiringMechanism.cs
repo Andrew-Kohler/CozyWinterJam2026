@@ -3,6 +3,14 @@ using UnityEngine.Splines;
 
 public class FiringMechanism : MonoBehaviour
 {
+    // DEPRECATED!!!!!!!!!!!!!!!
+
+
+
+
+    // DEPRECATED!!!!!!!!!!!!!!!
+
+
     public SplineContainer TestSpline;
     public Transform TestTarget;
 

@@ -8,7 +8,7 @@ using UnityEngine.Splines;
 public class PlanetRequestSpot : MonoBehaviour
 {
     [SerializeField, Tooltip("Empty reference point for x position")]
-    private Transform xPosRefPoint;
+    public Transform XPosRefPoint;
 
     [Header("UI For Request")]
     [SerializeField, Tooltip("Image slot for the toy being requested")]
@@ -18,38 +18,54 @@ public class PlanetRequestSpot : MonoBehaviour
 
     private string requestedCombinedID;
 
+    public delegate void OnRequestFulfilled(int points);
+    public static event OnRequestFulfilled onRequestFulfilled;
+
     void Start()
     {
         ConfigureRequestOnSpawn();
     }
 
-    // Update is called once per frame
     void Update()
     {
         ScaleAndRotateRequestBubble();
-
-        //split.SetKnot(0, )
     }
 
+    // Checks a projectile ID to see if it matches this spawn spot
+    public void CheckForSuccess(string id)
+    {
+        onRequestFulfilled?.Invoke(1000);
+        if (id == requestedCombinedID)
+        {
+            // Tell the points manager that we got a hit
+            
+        }
+        else
+        {
+            // Register a strike
+        }
+    }
+
+    // Generates a random toy request on spawn
     private void ConfigureRequestOnSpawn()
     {
-
         int humanID = UnityEngine.Random.Range(0, 2);
         int alienID = UnityEngine.Random.Range(0, 2);
         requestedCombinedID = humanID.ToString() + alienID.ToString();
         requestedToyImage.sprite = FindAnyObjectByType<CombinedToyManager>()._combinedToys[requestedCombinedID];
     }
 
+    // Responsible for the way the request bubble moves
     private void ScaleAndRotateRequestBubble()
     {
         // Changes the scale of the request bubble based on its position relative to the 'center' (x=0) of the planet
-        double refDistance = math.abs(xPosRefPoint.position.x);
+        double refDistance = math.abs(XPosRefPoint.position.x);
         if (refDistance < 2) refDistance = 2;
         double bubbleScale = math.remap(2, 10, 1, 0, refDistance);
         requestedToyBubble.localScale = new Vector3((float)bubbleScale, (float)bubbleScale);
 
         // Does the same with rotation, but accounts for direction (left/right)
-        double bubbleRot = math.remap(-10, 10, -70, 70, xPosRefPoint.position.x);
+        double bubbleRot = math.remap(-10, 10, -70, 70, XPosRefPoint.position.x);
         requestedToyBubble.localEulerAngles = new Vector3(0.0f, 0.0f, (float)bubbleRot);
     }
 }

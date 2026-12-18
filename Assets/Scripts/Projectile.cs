@@ -7,7 +7,7 @@ public class Projectile : MonoBehaviour
     private SplineContainer splinePath;
 
     private Transform targetLockTransform;
-    private bool targetLocked;
+    public bool TargetLocked;
 
     void Start()
     {
@@ -21,7 +21,7 @@ public class Projectile : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if(targetLocked)
+        if(TargetLocked)
         {
             // If we have target lock, we want to maintain it as the planet rotates
             BezierKnot val = new BezierKnot();
@@ -35,13 +35,13 @@ public class Projectile : MonoBehaviour
 
     public void SpawnTargetLocked(Transform trackingTransform)
     {
-        targetLocked = true;
+        TargetLocked = true;
         targetLockTransform = trackingTransform;
     }
 
     public void SpawnMissed(Vector3 pointInSpace)
     {
-        targetLocked = false;
+        TargetLocked = false;
 
         // No target lock; we set the spline endpoint once and let it fly
         BezierKnot val = new BezierKnot();
