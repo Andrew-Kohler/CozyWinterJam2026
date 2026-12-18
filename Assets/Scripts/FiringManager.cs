@@ -6,9 +6,11 @@ public class FiringManager : MonoBehaviour
     private GameObject projectilePrefab;
 
     private PlayerControls playerControls;
+    private Inventory inven;
     void Start()
     {
         playerControls = FindAnyObjectByType<PlayerControls>();
+        inven = FindAnyObjectByType<Inventory>();
     }
     // TODO: Link firing manager to inventory endpoint
     // TODO: New input system
@@ -30,13 +32,13 @@ public class FiringManager : MonoBehaviour
                     // If we hit a target...
                     if (hit.transform.CompareTag("Target"))
                     {
-                        newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint, "00");
+                        newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint, inven.ShootProjectile());
                     }
 
                     // Otherwise...
                     else
                     {
-                        newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point, "00");
+                        newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point, inven.ShootProjectile());
                     }
                 }
             }

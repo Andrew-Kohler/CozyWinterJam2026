@@ -65,7 +65,7 @@ public class PlanetRequestSpot : MonoBehaviour
     {
         int humanID = UnityEngine.Random.Range(0, 3);
         int alienID = UnityEngine.Random.Range(0, 3);
-        requestedCombinedID = "00";//humanID.ToString() + alienID.ToString();
+        requestedCombinedID = humanID.ToString() + alienID.ToString();
         requestedToyImage.sprite = FindAnyObjectByType<CombinedToyManager>()._combinedToys[requestedCombinedID];
     }
 

@@ -46,5 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Toy
   type: 0
   _ID: 0
-  _image: {fileID: 21300000, guid: 43a863c8eca8c134da28b3ca80c6e223, type: 3}
+  _image: {fileID: 336269767341484732, guid: a78bf2fa70c9b1141b4bb3156e927795, type: 3}
   _name: Doll
