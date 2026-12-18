@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,9 +8,10 @@ public enum ToyType
     Alien
 }
 
+[Serializable]
 public class Toy
 {
-    [SerializeField] public ToyType type;
+    [SerializeField] private ToyType type;
     [SerializeField] public int _ID = -1;
     [SerializeField] private Image _image;
     [SerializeField] private string _name;
