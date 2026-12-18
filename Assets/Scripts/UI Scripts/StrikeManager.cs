@@ -9,6 +9,9 @@ public class StrikeManager : MonoBehaviour
     [SerializeField, Tooltip("The X icons to show")]
     private List<GameObject> strikeIcons;
 
+    [SerializeField, Tooltip("The score menu signaling a game over")]
+    private GameObject gameOverMenu;
+
     private int currentStrike;
     void Start()
     {
@@ -38,7 +41,7 @@ public class StrikeManager : MonoBehaviour
         ++currentStrike;
         if (currentStrike >= strikeIcons.Count)
         {
-            SceneManager.LoadScene(0);
+            gameOverMenu.SetActive(true);
         }
 
     }

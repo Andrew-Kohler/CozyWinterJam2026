@@ -58,7 +58,7 @@ public class ScoreManager : MonoBehaviour
             }
             comboDurationLeft = secondsForCombo;
         }
-        else if(currentMultiplier > 1)
+        else if(currentMultiplier > 1) // If the combo is already active, just extend it
         {
             comboDurationLeft = secondsForCombo;
             ++currentMultiplier;
