@@ -131,10 +131,10 @@ MonoBehaviour:
   m_Target: {fileID: 3091708717073925514}
   m_PlayOnAwake: 1
   m_LoopMode: 0
-  m_Method: 0
-  m_Duration: 3
-  m_MaxSpeed: 0.57735026
-  m_EasingMode: 0
+  m_Method: 1
+  m_Duration: 0.34641016
+  m_MaxSpeed: 10
+  m_EasingMode: 2
   m_AlignmentMode: 1
   m_ObjectForwardAxis: 4
   m_ObjectUpAxis: 2
@@ -2654,3 +2654,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Projectile
   splinePath: {fileID: 3091708717073925514}
+  ProjectileID: 
+  TargetLocked: 0

@@ -22,7 +22,7 @@ public class ProjectileCollision : MonoBehaviour
         {
             if(other.CompareTag("Target")) // If this was a locked shot and we hit the target
             {
-                other.GetComponent<PlanetRequestSpot>().CheckForSuccess("ff");
+                other.GetComponent<PlanetRequestSpot>().CheckForSuccess(parent.ProjectileID);
             }
         }
         parent.DestroySelf();

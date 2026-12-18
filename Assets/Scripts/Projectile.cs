@@ -7,6 +7,8 @@ public class Projectile : MonoBehaviour
     private SplineContainer splinePath;
 
     private Transform targetLockTransform;
+
+    public string ProjectileID;
     public bool TargetLocked;
 
     void Start()
@@ -33,15 +35,18 @@ public class Projectile : MonoBehaviour
         }
     }
 
-    public void SpawnTargetLocked(Transform trackingTransform)
+    public void SpawnTargetLocked(Transform trackingTransform, string id)
     {
         TargetLocked = true;
+        ProjectileID = id;
+
         targetLockTransform = trackingTransform;
     }
 
-    public void SpawnMissed(Vector3 pointInSpace)
+    public void SpawnMissed(Vector3 pointInSpace, string id)
     {
         TargetLocked = false;
+        ProjectileID = id;
 
         // No target lock; we set the spline endpoint once and let it fly
         BezierKnot val = new BezierKnot();

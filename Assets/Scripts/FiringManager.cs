@@ -8,7 +8,8 @@ public class FiringManager : MonoBehaviour
     {
         
     }
-
+    // TODO: Link firing manager to inventory endpoint
+    // TODO: New input system
     // Update is called once per frame
     void Update()
     {
@@ -25,13 +26,13 @@ public class FiringManager : MonoBehaviour
                 // If we hit a target...
                 if(hit.transform.CompareTag("Target"))
                 {
-                    newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint);
+                    newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint, "00");
                 }
 
                 // Otherwise...
                 else
                 {
-                    newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point);
+                    newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point, "00");
                 }
             }
         }

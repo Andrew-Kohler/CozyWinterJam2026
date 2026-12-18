@@ -9,6 +9,8 @@ public class PlanetRequestSpot : MonoBehaviour
 {
     [SerializeField, Tooltip("Empty reference point for x position")]
     public Transform XPosRefPoint;
+    [SerializeField, Tooltip("Material we change to on a good hit")]
+    private Material successMaterial;
 
     [Header("UI For Request")]
     [SerializeField, Tooltip("Image slot for the toy being requested")]
@@ -20,6 +22,8 @@ public class PlanetRequestSpot : MonoBehaviour
 
     public delegate void OnRequestFulfilled(int points);
     public static event OnRequestFulfilled onRequestFulfilled;
+    public delegate void OnRequestFailed();
+    public static event OnRequestFailed onRequestFailed;
 
     void Start()
     {
@@ -34,24 +38,31 @@ public class PlanetRequestSpot : MonoBehaviour
     // Checks a projectile ID to see if it matches this spawn spot
     public void CheckForSuccess(string id)
     {
-        onRequestFulfilled?.Invoke(1000);
+
         if (id == requestedCombinedID)
         {
             // Tell the points manager that we got a hit
-            
+            onRequestFulfilled?.Invoke(1000);
+            // Turn off the request bubble
+            requestedToyBubble.gameObject.SetActive(false);
+            // Change the material
+            this.GetComponent<MeshRenderer>().SetMaterials(new List<Material>() { successMaterial });
+            // Turn off collision
+            this.GetComponent<MeshCollider>().enabled = false;
         }
         else
         {
             // Register a strike
+            onRequestFailed?.Invoke();
         }
     }
 
     // Generates a random toy request on spawn
     private void ConfigureRequestOnSpawn()
     {
-        int humanID = UnityEngine.Random.Range(0, 2);
-        int alienID = UnityEngine.Random.Range(0, 2);
-        requestedCombinedID = humanID.ToString() + alienID.ToString();
+        int humanID = UnityEngine.Random.Range(0, 3);
+        int alienID = UnityEngine.Random.Range(0, 3);
+        requestedCombinedID = "00";//humanID.ToString() + alienID.ToString();
         requestedToyImage.sprite = FindAnyObjectByType<CombinedToyManager>()._combinedToys[requestedCombinedID];
     }
 
