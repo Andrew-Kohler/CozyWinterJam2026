@@ -6,12 +6,17 @@ public class SelectionManager : MonoBehaviour
     [SerializeField] private UISwap _humanToySelect;
     [SerializeField] private UISwap _alienToySelect;
 
-    private string _combinedID;
+    public string _combinedID;
+
+    private CombinedToyManager CombinedToyManager;
+
+    private PlayerControls _playerControls;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        CombinedToyManager = FindAnyObjectByType<CombinedToyManager>();
+        _playerControls = FindAnyObjectByType<PlayerControls>();
     }
 
     public void CombineObjects()
@@ -34,30 +39,34 @@ public class SelectionManager : MonoBehaviour
             return;
         }
 
-        CheckCombos(_humanToySelect.currentSelection._ID, _alienToySelect.currentSelection._ID);
+        // make id
+        _combinedID = _humanToySelect.currentSelection._ID.ToString() + _alienToySelect.currentSelection._ID.ToString();
+
+        CheckCombos(_combinedID);
 
     }
 
-    public void CheckCombos(int humanID, int alienID)
+    public void CheckCombos(string ID)
     {
-        if (humanID == 0) 
-        {
-            if (alienID == 0)
-            {
-                // first obj;
-            }
-            else if (alienID == 1)
-            {
-                // second obj
-            }
-            else if (alienID == 2)
-            {
-                // third obj;
-            }
-        }
-        else if(humanID == 1)
-        {
+        CombinedToyManager._combinedToys.TryGetValue(ID, out Sprite sprite);
 
+        if (sprite != null)
+        {
+            // display sprite on screen and 
+            Debug.Log(sprite.name);
+        }
+    }
+
+    private void Update()
+    {
+        // if player presses combine toy button
+        if (_playerControls != null)
+        {
+            if (_playerControls.CombineToys.WasPressedThisFrame())
+            {
+                // make toy of combined id
+                CombineObjects();
+            }
         }
     }
 }
