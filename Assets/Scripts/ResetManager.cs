@@ -12,16 +12,22 @@ public class ResetManager : MonoBehaviour
     private GameObject firingManager;
     [SerializeField, Tooltip("Utilities to disable when the game ends (strikes, time, firing)")]
     private GameObject uiSwapLeft;
-    [SerializeField, Tooltip("Utilities to disable when the game ends (strikes, time, firing)")]
+    [SerializeField]
     private GameObject uiSwapRight;
-    [SerializeField, Tooltip("Utilities to disable when the game ends (strikes, time, firing)")]
+    [SerializeField]
     private GameObject scoreManager;
-    [SerializeField, Tooltip("Utilities to disable when the game ends (strikes, time, firing)")]
+    [SerializeField]
     private GameObject requestSpawner;
     [SerializeField]
     private GameObject inventory;
-    [SerializeField, Tooltip("Utilities to disable when the game ends (strikes, time, firing)")]
+    [SerializeField]
     private GameObject gameManager;
+    [SerializeField]
+    private Animator countdown;
+
+    [Header("Tutorial Utilities")]
+    [SerializeField]
+    private GameObject tutorialText;
     void Start()
     {
         
@@ -43,11 +49,14 @@ public class ResetManager : MonoBehaviour
         uiSwapRight.SetActive(false);
         requestSpawner.SetActive(false);
         inventory.SetActive(false);
+        tutorialText.SetActive(false);
         gameManager.GetComponent<SelectionManager>().enabled = false;
     }
 
     public void ResetAllUtilities()
     {
+        DisableAllUtilities();
+
         // Reset our score
         scoreManager.GetComponent<ScoreManager>().ResetScore();
         // Reset our strikes
@@ -61,6 +70,7 @@ public class ResetManager : MonoBehaviour
         timeManager.GetComponent<TimeManager>().ResetTime();
         // Reset shot count
         firingManager.GetComponent<FiringManager>().ResetShotCount();
+
     }
 
     public void EnableAllUtilities(float timeToWait)
@@ -68,9 +78,18 @@ public class ResetManager : MonoBehaviour
         StartCoroutine(DoEnableAllUtilities(timeToWait));
     }
 
+    // Enables only things we need for the tutorial
+    public void EnableTutorialUtilities(float timeToWait)
+    {
+        StartCoroutine(DoEnableTutorialUtilities(timeToWait));
+    }
+
     private IEnumerator DoEnableAllUtilities(float timeToWait)
     {
         yield return new WaitForSeconds(timeToWait);
+
+        countdown.Play("Count", 0, 0);
+        yield return new WaitForSeconds(3.3f);
 
         strikeManager.SetActive(true);
         scoreManager.SetActive(true);
@@ -82,5 +101,23 @@ public class ResetManager : MonoBehaviour
         inventory.SetActive(true);
         gameManager.SetActive(true);
         gameManager.GetComponent<SelectionManager>().enabled = true;
+    }
+
+    private IEnumerator DoEnableTutorialUtilities(float timeToWait)
+    {
+        yield return new WaitForSeconds(timeToWait);
+
+        countdown.Play("Count", 0, 0);
+        yield return new WaitForSeconds(3.3f);
+
+        firingManager.SetActive(true);
+        scoreManager.SetActive(true);        
+        uiSwapLeft.SetActive(true);
+        uiSwapRight.SetActive(true);
+        requestSpawner.SetActive(true);
+        inventory.SetActive(true);
+        gameManager.SetActive(true);
+        gameManager.GetComponent<SelectionManager>().enabled = true;
+        tutorialText.SetActive(true);
     }
 }

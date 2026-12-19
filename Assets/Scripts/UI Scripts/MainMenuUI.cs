@@ -54,6 +54,20 @@ public class MainMenuUI : MonoBehaviour
         anim.Play("Leave", 0, 0);
     }
 
+    public void TutorialButton()
+    {
+        resetManager.ResetAllUtilities();
+
+        // Do the motion transition
+        starScroll.PlayAgainTransition();
+        planet.DestroyAllRequests();
+        planet.MainMenuStartTransition();
+
+        resetManager.EnableTutorialUtilities(3f);
+
+        anim.Play("Leave", 0, 0);
+    }
+
     public void CreditsButton()
     {
         mainTab.SetActive(false);

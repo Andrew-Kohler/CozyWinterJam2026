@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 1871574322630776777}
   - component: {fileID: 1209466469739049753}
   - component: {fileID: 433160500452322875}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Cube
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -189,7 +189,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3346215090498135745}
   - component: {fileID: 3091708717073925514}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Spline
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -302,7 +302,7 @@ GameObject:
   - component: {fileID: 5295430685081254111}
   - component: {fileID: 6021423904211935266}
   - component: {fileID: 8427765978755629184}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: TestParticles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -2617,7 +2617,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8636988778179922755}
   - component: {fileID: 2757783532173845249}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}

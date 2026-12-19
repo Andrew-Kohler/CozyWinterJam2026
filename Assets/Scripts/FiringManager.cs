@@ -7,12 +7,14 @@ public class FiringManager : MonoBehaviour
 
     private PlayerControls playerControls;
     private Inventory inven;
+    private AudioSource audioSource;
 
     private int shotCount;
     void Start()
     {
         playerControls = FindAnyObjectByType<PlayerControls>();
         inven = FindAnyObjectByType<Inventory>();
+        audioSource = GetComponent<AudioSource>();
     }
     // TODO: Link firing manager to inventory endpoint
     // TODO: New input system
@@ -23,17 +25,22 @@ public class FiringManager : MonoBehaviour
         {
             if (playerControls.ShootPresent.WasPressedThisFrame())
             {
-                ++shotCount;
+
                 RaycastHit hit;
                 Ray ray = Camera.main.ScreenPointToRay(playerControls.FollowMouse.ReadValue<Vector2>());
+                LayerMask defaultOnly = LayerMask.GetMask("Default"); // So that we can't attempt to shoot one projectile at another; projectiles are on a separate layer
 
-                if (Physics.Raycast(ray, out hit))
+                if (Physics.Raycast(ray, out hit, 999f, defaultOnly))
                 {
                     string id = inven.ShootProjectile();
 
                     if(id != null)
                     {
-                        Debug.Log(hit.collider.name);
+                        ++shotCount;
+                        // Play sound of shooting
+                        audioSource.pitch = UnityEngine.Random.Range(1f, 1.3f);
+                        audioSource.Play();
+
                         GameObject newProjectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
 
                         // If we hit a target...
