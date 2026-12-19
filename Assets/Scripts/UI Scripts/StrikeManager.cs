@@ -43,6 +43,18 @@ public class StrikeManager : MonoBehaviour
         {
             gameOverMenu.SetActive(true);
         }
+    }
 
+    public int GetCurrentStrikes()
+    {
+        return currentStrike;
+    }
+
+    public void ResetStrikes()
+    {
+        currentStrike = 0;
+        strikeIcons[0].SetActive(false);
+        strikeIcons[1].SetActive(false);
+        strikeIcons[2].SetActive(false);
     }
 }

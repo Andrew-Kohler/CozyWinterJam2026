@@ -4,7 +4,8 @@ using UnityEngine.UI;
 
 public class ScoreManager : MonoBehaviour
 {
-    private int currentScore;
+    private int currentScore = 0;
+    private int successCount;
 
     [SerializeField, Tooltip("The text that displays the score")]
     private TextMeshProUGUI scoreDisplay;
@@ -65,6 +66,24 @@ public class ScoreManager : MonoBehaviour
         }
 
         currentScore += points * currentMultiplier;
+        ++successCount;
         scoreDisplay.text = currentScore.ToString();
+    }
+
+    public int RetrieveScore()
+    {
+        return currentScore;
+    }
+
+    public int RetrieveSuccessCount()
+    {
+        return successCount;
+    }
+
+    public void ResetScore()
+    {
+        scoreDisplay.text = "0";
+        successCount = 0;
+        currentScore = 0;
     }
 }

@@ -7,6 +7,8 @@ public class FiringManager : MonoBehaviour
 
     private PlayerControls playerControls;
     private Inventory inven;
+
+    private int shotCount;
     void Start()
     {
         playerControls = FindAnyObjectByType<PlayerControls>();
@@ -21,27 +23,44 @@ public class FiringManager : MonoBehaviour
         {
             if (playerControls.ShootPresent.WasPressedThisFrame())
             {
-                Debug.Log("Click");
+                ++shotCount;
                 RaycastHit hit;
                 Ray ray = Camera.main.ScreenPointToRay(playerControls.FollowMouse.ReadValue<Vector2>());
 
                 if (Physics.Raycast(ray, out hit))
                 {
-                    Debug.Log(hit.collider.name);
-                    GameObject newProjectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
-                    // If we hit a target...
-                    if (hit.transform.CompareTag("Target"))
+                    string id = inven.ShootProjectile();
+
+                    if(id != null)
                     {
-                        newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint, inven.ShootProjectile());
+                        Debug.Log(hit.collider.name);
+                        GameObject newProjectile = Instantiate(projectilePrefab, this.transform.position, Quaternion.identity);
+
+                        // If we hit a target...
+                        if (hit.transform.CompareTag("Target"))
+                        {
+                            newProjectile.GetComponent<Projectile>().SpawnTargetLocked(hit.transform.gameObject.GetComponent<PlanetRequestSpot>().XPosRefPoint, id);
+                        }
+
+                        // Otherwise...
+                        else
+                        {
+                            newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point, id);
+                        }
                     }
 
-                    // Otherwise...
-                    else
-                    {
-                        newProjectile.GetComponent<Projectile>().SpawnMissed(hit.point, inven.ShootProjectile());
-                    }
                 }
             }
         }
+    }
+
+    public int GetShotCount()
+    {
+        return shotCount;
+    }
+
+    public void ResetShotCount()
+    {
+        shotCount = 0;
     }
 }
