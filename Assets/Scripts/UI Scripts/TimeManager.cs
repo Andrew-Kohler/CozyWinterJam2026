@@ -12,6 +12,9 @@ public class TimeManager : MonoBehaviour
     [SerializeField, Tooltip("Seconds in a round")]
     private int roundLengthSeconds = 120;
 
+    [SerializeField, Tooltip("The score menu signaling a game over")]
+    private GameObject gameOverMenu;
+
     void Start()
     {
         secondsLeft = roundLengthSeconds;
@@ -32,8 +35,13 @@ public class TimeManager : MonoBehaviour
         }
         if(secondsLeft < 0)
         {
-            SceneManager.LoadScene(0);
+            gameOverMenu.SetActive(true);
         }
 
+    }
+
+    public void ResetTime()
+    {
+        secondsLeft = roundLengthSeconds;
     }
 }
