@@ -46,5 +46,5 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Toy
   type: 1
   _ID: 2
-  _image: {fileID: 21300000, guid: 20cc26d6847e9414c887638a3426fe85, type: 3}
+  _image: {fileID: 21300000, guid: ff239b6c592f118448e59e5bd4367811, type: 3}
   _name: Raygun
