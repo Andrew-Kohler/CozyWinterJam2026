@@ -33,9 +33,20 @@ public class Planet : MonoBehaviour
         StartCoroutine(DoCyclePlanet());
     }
 
+    public void MainMenuStartTransition()
+    {
+        StartCoroutine(DoFirstPlanet());
+    }
+
     private IEnumerator DoCyclePlanet()
     {
         anim.Play("Leave", 0, 0);
+        yield return new WaitForSeconds(2f);
+        anim.Play("Appear", 0, 0);
+    }
+
+    private IEnumerator DoFirstPlanet()
+    {
         yield return new WaitForSeconds(2f);
         anim.Play("Appear", 0, 0);
     }

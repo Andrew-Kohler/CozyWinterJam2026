@@ -36,6 +36,7 @@ public class ResetManager : MonoBehaviour
     public void DisableAllUtilities()
     {
         strikeManager.SetActive(false);
+        scoreManager.SetActive(false);
         timeManager.SetActive(false);
         firingManager.SetActive(false);
         uiSwapLeft.SetActive(false);
@@ -72,12 +73,14 @@ public class ResetManager : MonoBehaviour
         yield return new WaitForSeconds(timeToWait);
 
         strikeManager.SetActive(true);
+        scoreManager.SetActive(true);
         timeManager.SetActive(true);
         firingManager.SetActive(true);
         uiSwapLeft.SetActive(true);
         uiSwapRight.SetActive(true);
         requestSpawner.SetActive(true);
         inventory.SetActive(true);
+        gameManager.SetActive(true);
         gameManager.GetComponent<SelectionManager>().enabled = true;
     }
 }
