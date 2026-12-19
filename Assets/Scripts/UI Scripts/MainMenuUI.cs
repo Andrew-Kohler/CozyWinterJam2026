@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 public class MainMenuUI : MonoBehaviour
@@ -16,6 +18,14 @@ public class MainMenuUI : MonoBehaviour
     private GameObject mainTab;
     [SerializeField, Tooltip("Credits menu tab")]
     private GameObject creditsTab;
+    [SerializeField, Tooltip("High score menu tab")]
+    private GameObject highScoreTab;
+    [SerializeField, Tooltip("High score fields")]
+    private List<TextMeshProUGUI> highScores;
+
+    [Header("Scores Ref")]
+    [SerializeField]
+    private ScoreManager scoreManager;
 
     Animator anim;
 
@@ -54,5 +64,21 @@ public class MainMenuUI : MonoBehaviour
     {
         mainTab.SetActive(true);
         creditsTab.SetActive(false);
+    }
+
+    public void HighScoreButton()
+    {
+        mainTab.SetActive(false);
+        highScoreTab.SetActive(true);
+        for (int i = 0; i < highScores.Count; i++)
+        {
+            highScores[i].text = (i + 1).ToString() + ". " + scoreManager.HighScores[i].ToString();
+        }
+    }
+
+    public void HighScoreBackButton()
+    {
+        mainTab.SetActive(true);
+        highScoreTab.SetActive(false);
     }
 }

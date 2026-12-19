@@ -181,6 +181,9 @@ public class GameOverMenu : MonoBehaviour
             yield return new WaitForSeconds(.02f);
         }
         finalScore.text = startScore.ToString();
+
+        scoreManager.GetComponent<ScoreManager>().AddHighScore(startScore);
+
         yield return new WaitForSeconds(1f);
         anim.Play("AnimSix", 0, 0);
 
