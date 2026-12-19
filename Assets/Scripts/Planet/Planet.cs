@@ -8,6 +8,9 @@ public class Planet : MonoBehaviour
     private float planetSpeed = 5.0f;
 
     private Animator anim;
+
+    [SerializeField]
+    private Animator mainMenuAnim;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -38,6 +41,11 @@ public class Planet : MonoBehaviour
         StartCoroutine(DoFirstPlanet());
     }
 
+    public void MainMenuReturnTransition()
+    {
+        StartCoroutine(DoLastPlanetBeforeMain());
+    }
+
     private IEnumerator DoCyclePlanet()
     {
         anim.Play("Leave", 0, 0);
@@ -49,5 +57,12 @@ public class Planet : MonoBehaviour
     {
         yield return new WaitForSeconds(2f);
         anim.Play("Appear", 0, 0);
+    }
+
+    private IEnumerator DoLastPlanetBeforeMain()
+    {
+        anim.Play("Leave", 0, 0);
+        yield return new WaitForSeconds(2f);
+        mainMenuAnim.Play("Appear", 0, 0);
     }
 }

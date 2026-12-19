@@ -17,9 +17,11 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField, Tooltip("Credits menu tab")]
     private GameObject creditsTab;
 
+    Animator anim;
+
     void Start()
     {
-        
+        anim = GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -39,7 +41,7 @@ public class MainMenuUI : MonoBehaviour
 
         resetManager.EnableAllUtilities(3f);
 
-        this.gameObject.SetActive(false);
+        anim.Play("Leave", 0, 0);
     }
 
     public void CreditsButton()

@@ -70,6 +70,18 @@ public class GameOverMenu : MonoBehaviour
 
     }
 
+    public void MainMenu()
+    {
+        resetManager.ResetAllUtilities();
+
+        // Do the motion transition
+        starScroll.PlayAgainTransition();
+        planet.DestroyAllRequests();
+        planet.MainMenuReturnTransition();
+
+        StartCoroutine(DoCloseMenu());
+    }
+
     private IEnumerator DoScoreTally()
     {
         Animator anim = this.GetComponent<Animator>();
@@ -127,7 +139,7 @@ public class GameOverMenu : MonoBehaviour
         float successRate = (float)scoreManager.GetComponent<ScoreManager>().RetrieveSuccessCount() / totalShots;
         float multiplier = Unity.Mathematics.math.remap(0, 1, 1, 4, successRate);
         startScore = (int)(startScore *  multiplier);
-        successMultiplier.text = multiplier.ToString();
+        successMultiplier.text = "x" + multiplier.ToString();
 
         // Success multiplier appears
         anim.Play("AnimThree", 0, 0);
@@ -169,6 +181,9 @@ public class GameOverMenu : MonoBehaviour
             yield return new WaitForSeconds(.02f);
         }
         finalScore.text = startScore.ToString();
+        yield return new WaitForSeconds(1f);
+        anim.Play("AnimSix", 0, 0);
+
     }
 
     private IEnumerator DoCloseMenu()
