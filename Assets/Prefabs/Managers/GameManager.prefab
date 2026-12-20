@@ -75,20 +75,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CombinedToyManager
   _combinedToys:
   - key: 00
-    value: {fileID: 21300000, guid: 20fc38bf82c8a194a9b17a68ed2dde1a, type: 3}
+    value: {fileID: 21300000, guid: 3ec4442d59f661f4d8a00daf113d2ee6, type: 3}
   - key: 01
-    value: {fileID: 21300000, guid: 31f9584863e8a8146897e7459faf8c0f, type: 3}
+    value: {fileID: 21300000, guid: 31ce5a0bd41b6d24d803afc3546b9071, type: 3}
   - key: 02
-    value: {fileID: 21300000, guid: 9ce8028d4220af34b9695a52bc44f590, type: 3}
+    value: {fileID: 21300000, guid: 58a7376e045f5544db97a3826b3a3ebb, type: 3}
   - key: 10
-    value: {fileID: 21300000, guid: 81c47e36988e24c4e8ae313b42709414, type: 3}
+    value: {fileID: 21300000, guid: 7137302cd16530643b707f42f963fc12, type: 3}
   - key: 11
-    value: {fileID: 21300000, guid: 9b10adad3b717c946a973f27edda8962, type: 3}
+    value: {fileID: 21300000, guid: d6b08b646f2d2e94e9d462e8d95be5b1, type: 3}
   - key: 12
-    value: {fileID: 21300000, guid: 74fadb9564af6a84991668878d9483ef, type: 3}
+    value: {fileID: 21300000, guid: 722e4d4a781d5524a93db9c75c25e3a6, type: 3}
   - key: 20
-    value: {fileID: 21300000, guid: ffcdd8409e3697940ba87d47840a17c9, type: 3}
+    value: {fileID: 21300000, guid: 14fb96a74d2da2f43abacef9ce126c03, type: 3}
   - key: 22
-    value: {fileID: 21300000, guid: 724d46d8a89b04b4ba0d5423d59ad543, type: 3}
+    value: {fileID: 21300000, guid: d115acd5f087df8469458bf0e046cc20, type: 3}
   - key: 21
-    value: {fileID: 21300000, guid: d36b038695e509842b331d1a04b2e56b, type: 3}
+    value: {fileID: 21300000, guid: 0a2e09b97c410a947a5cfd68dc6b89a1, type: 3}
