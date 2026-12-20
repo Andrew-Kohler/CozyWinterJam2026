@@ -163,21 +163,25 @@ public class ResetManager : MonoBehaviour
 
     private IEnumerator DoFadeToClip(AudioClip clip)
     {
-        while(musicManager.volume > 0)
+        if(musicManager.clip != clip)
         {
-            musicManager.volume -= Time.deltaTime;
-            yield return null;
-        }
-        musicManager.clip = clip;
-        musicManager.Play();
+            while (musicManager.volume > 0)
+            {
+                musicManager.volume -= Time.deltaTime;
+                yield return null;
+            }
+            musicManager.clip = clip;
+            musicManager.Play();
 
-        float targetVol = 1;
-        if (clip == techno) targetVol = .17f;
-        while (musicManager.volume < targetVol)
-        {
-            musicManager.volume += Time.deltaTime;
-            yield return null;
+            float targetVol = 1;
+            if (clip == techno) targetVol = .17f;
+            while (musicManager.volume < targetVol)
+            {
+                musicManager.volume += Time.deltaTime;
+                yield return null;
+            }
+            musicManager.volume = targetVol;
         }
-        musicManager.volume = targetVol;
+
     }
 }

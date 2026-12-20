@@ -10,10 +10,6 @@ public class Inventory : MonoBehaviour
     private Queue<string> _inventory = new Queue<string>();
     [SerializeField] private GameObject[] InventoryDisplay;
 
-    // For displaying the thing we just made
-    [SerializeField] private Animator displayAnim;
-    [SerializeField] private Image displayImage;
-
     private int _maxInvSize = 5;
 
     private CombinedToyManager CombinedToyManager;
@@ -76,8 +72,6 @@ public class Inventory : MonoBehaviour
                 {
                     // set the inventory display's sprite
                     InventoryDisplay[currIdx].gameObject.GetComponent<Image>().sprite = sprite;
-                    displayImage.sprite = sprite;
-                    displayAnim.Play("Show", 0, 0);
                     currIdx++;
                 }
             }

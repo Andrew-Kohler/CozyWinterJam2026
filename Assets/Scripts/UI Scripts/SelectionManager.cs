@@ -1,12 +1,17 @@
 using System.Collections.Generic;
 using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class SelectionManager : MonoBehaviour
 {
     [SerializeField] private UISwap _humanToySelect;
     [SerializeField] private UISwap _alienToySelect;
     [SerializeField] private GameObject firingManager;
+
+    // For displaying the thing we just made
+    [SerializeField] private Animator displayAnim;
+    [SerializeField] private Image displayImage;
 
     public string _combinedID;
 
@@ -71,6 +76,8 @@ public class SelectionManager : MonoBehaviour
             onPresentCreated(ID);
 
             // TODO: display present on screen
+            displayImage.sprite = sprite;
+            displayAnim.Play("Show", 0, 0);
         }
 
     }

@@ -77,7 +77,7 @@ public class GameOverMenu : MonoBehaviour
     public void MainMenu()
     {
         resetManager.ResetAllUtilities();
-
+        resetManager.SwapSongToDreamy();
         // Do the motion transition
         starScroll.PlayAgainTransition();
         planet.DestroyAllRequests();
