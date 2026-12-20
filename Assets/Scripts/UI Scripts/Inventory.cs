@@ -14,11 +14,15 @@ public class Inventory : MonoBehaviour
 
     private CombinedToyManager CombinedToyManager;
 
+    private Sprite _blankInventorySprite;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     { 
         CombinedToyManager = FindAnyObjectByType<CombinedToyManager>();
         Debug.Log("SIZE IS " + _inventory.Count);
+
+        _blankInventorySprite = InventoryDisplay[2].GetComponent<Image>().sprite;
     }
 
     // Update is called once per frame
@@ -99,7 +103,13 @@ public class Inventory : MonoBehaviour
             // set last image in display to null, since we will be updating entire display anyway
             if (removedToy != null)
             {
-                removedToy.gameObject.GetComponent<Image>().sprite = null;
+                if(_blankInventorySprite != null)
+                {
+                    removedToy.gameObject.GetComponent<Image>().sprite = _blankInventorySprite;
+                }else
+                {
+                    removedToy.gameObject.GetComponent<Image>().sprite = null;
+                }
             }
 
             // update inventory ui
