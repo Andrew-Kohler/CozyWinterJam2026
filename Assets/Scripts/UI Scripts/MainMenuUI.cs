@@ -102,4 +102,9 @@ public class MainMenuUI : MonoBehaviour
         highScoreTab.SetActive(false);
         audioSource.Play();
     }
+
+    public void Quit()
+    {
+        Application.Quit();
+    }
 }
