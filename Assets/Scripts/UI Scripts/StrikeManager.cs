@@ -13,9 +13,10 @@ public class StrikeManager : MonoBehaviour
     private GameObject gameOverMenu;
 
     private int currentStrike;
+    private AudioSource audioSource;
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -39,10 +40,12 @@ public class StrikeManager : MonoBehaviour
     {
         strikeIcons[currentStrike].SetActive(true);
         ++currentStrike;
+        audioSource.Play();
         if (currentStrike >= strikeIcons.Count)
         {
             gameOverMenu.SetActive(true);
         }
+
     }
 
     public int GetCurrentStrikes()

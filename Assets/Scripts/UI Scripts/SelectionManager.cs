@@ -6,6 +6,7 @@ public class SelectionManager : MonoBehaviour
 {
     [SerializeField] private UISwap _humanToySelect;
     [SerializeField] private UISwap _alienToySelect;
+    [SerializeField] private GameObject firingManager;
 
     public string _combinedID;
 
@@ -77,7 +78,7 @@ public class SelectionManager : MonoBehaviour
     private void Update()
     {
         // if player presses combine toy button
-        if (_playerControls != null)
+        if (_playerControls != null && firingManager.activeSelf)
         {
             if (_playerControls.CombineToys.WasPressedThisFrame())
             {

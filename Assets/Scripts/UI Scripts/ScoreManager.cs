@@ -17,11 +17,13 @@ public class ScoreManager : MonoBehaviour
 
     private float comboDurationLeft;
     private int currentMultiplier = 1;
+    private AudioSource audioSource;
 
     public int[] HighScores; 
     void Start()
     {
         HighScores = new int[5] { 0, 0, 0, 0, 0 };
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Listen for the delegate event signaling that we got some points
@@ -70,6 +72,7 @@ public class ScoreManager : MonoBehaviour
         currentScore += points * currentMultiplier;
         ++successCount;
         scoreDisplay.text = currentScore.ToString();
+        audioSource.Play();
     }
 
     public int RetrieveScore()

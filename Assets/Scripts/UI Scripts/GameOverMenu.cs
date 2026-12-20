@@ -37,9 +37,13 @@ public class GameOverMenu : MonoBehaviour
     private StarScrollTexture starScroll;
     [SerializeField, Tooltip("Planet")]
     private Planet planet;
+    [SerializeField] AudioClip clip;
 
+
+    AudioSource audioSource;
     void Start()
     { 
+        audioSource = GetComponent<AudioSource>();
     }
 
     private void OnEnable()
@@ -63,7 +67,7 @@ public class GameOverMenu : MonoBehaviour
         starScroll.PlayAgainTransition();
         planet.DestroyAllRequests();
         planet.PlayAgainTransition();
-
+        audioSource.Play();
         resetManager.EnableAllUtilities(4f);
 
         StartCoroutine(DoCloseMenu());
@@ -78,7 +82,7 @@ public class GameOverMenu : MonoBehaviour
         starScroll.PlayAgainTransition();
         planet.DestroyAllRequests();
         planet.MainMenuReturnTransition();
-
+        resetManager.GetComponent<AudioSource>().PlayOneShot(clip);
         StartCoroutine(DoCloseMenu());
     }
 

@@ -30,10 +30,10 @@ public class Inventory : MonoBehaviour
     {
         // TODO: REMOVE LATER
         // Debug key to "shoot" projectiles
-        if(Keyboard.current.oKey.wasPressedThisFrame)
+/*        if(Keyboard.current.oKey.wasPressedThisFrame)
         {
             ShootProjectile();
-        }
+        }*/
     }
 
     private void AddToInventory(string ID)

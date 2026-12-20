@@ -32,6 +32,12 @@ public class ResetManager : MonoBehaviour
     private GameObject tutorialText;
 
     private AudioSource audioSource;
+    [SerializeField]
+    private AudioSource musicManager;
+    [SerializeField]
+    private AudioClip synth;
+    [SerializeField]
+    private AudioClip techno;
     void Start()
     {
         audioSource = GetComponent<AudioSource>();
@@ -41,6 +47,16 @@ public class ResetManager : MonoBehaviour
     void Update()
     {
         
+    }
+
+    public void SwapSongToDreamy()
+    {
+        StartCoroutine(DoFadeToClip(synth));
+    }
+
+    public void SwapSongToTechno()
+    {
+        StartCoroutine(DoFadeToClip(techno));
     }
 
     public void DisableAllUtilities()
@@ -126,6 +142,8 @@ public class ResetManager : MonoBehaviour
 
 
         // Set these active before they're animated
+        gameManager.SetActive(true);
+        gameManager.GetComponent<SelectionManager>().enabled = true;
         uiSwapLeft.SetActive(true);
         uiSwapRight.SetActive(true);
         inventory.SetActive(true);
@@ -140,8 +158,26 @@ public class ResetManager : MonoBehaviour
 
         requestSpawner.SetActive(true);
 
-        gameManager.SetActive(true);
-        gameManager.GetComponent<SelectionManager>().enabled = true;
         tutorialText.SetActive(true);
+    }
+
+    private IEnumerator DoFadeToClip(AudioClip clip)
+    {
+        while(musicManager.volume > 0)
+        {
+            musicManager.volume -= Time.deltaTime;
+            yield return null;
+        }
+        musicManager.clip = clip;
+        musicManager.Play();
+
+        float targetVol = 1;
+        if (clip == techno) targetVol = .17f;
+        while (musicManager.volume < targetVol)
+        {
+            musicManager.volume += Time.deltaTime;
+            yield return null;
+        }
+        musicManager.volume = targetVol;
     }
 }

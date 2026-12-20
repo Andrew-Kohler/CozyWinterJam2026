@@ -28,10 +28,12 @@ public class MainMenuUI : MonoBehaviour
     private ScoreManager scoreManager;
 
     Animator anim;
+    private AudioSource audioSource;
 
     void Start()
     {
         anim = GetComponent<Animator>();
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -48,7 +50,8 @@ public class MainMenuUI : MonoBehaviour
         starScroll.PlayAgainTransition();
         planet.DestroyAllRequests();
         planet.MainMenuStartTransition();
-
+        audioSource.Play();
+        resetManager.SwapSongToTechno();
         resetManager.EnableAllUtilities(3f);
 
         anim.Play("Leave", 0, 0);
@@ -62,7 +65,7 @@ public class MainMenuUI : MonoBehaviour
         starScroll.PlayAgainTransition();
         planet.DestroyAllRequests();
         planet.MainMenuStartTransition();
-
+        audioSource.Play();
         resetManager.EnableTutorialUtilities(3f);
 
         anim.Play("Leave", 0, 0);
@@ -72,12 +75,14 @@ public class MainMenuUI : MonoBehaviour
     {
         mainTab.SetActive(false);
         creditsTab.SetActive(true);
+        audioSource.Play();
     }
 
     public void CreditsBackButton()
     {
         mainTab.SetActive(true);
         creditsTab.SetActive(false);
+        audioSource.Play();
     }
 
     public void HighScoreButton()
@@ -88,11 +93,13 @@ public class MainMenuUI : MonoBehaviour
         {
             highScores[i].text = (i + 1).ToString() + ". " + scoreManager.HighScores[i].ToString();
         }
+        audioSource.Play();
     }
 
     public void HighScoreBackButton()
     {
         mainTab.SetActive(true);
         highScoreTab.SetActive(false);
+        audioSource.Play();
     }
 }
