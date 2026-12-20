@@ -135,11 +135,20 @@ public class GameOverMenu : MonoBehaviour
 
         // Calculate success multiplier
         float totalShots = (float)firingManager.GetComponent<FiringManager>().GetShotCount();
-        if (totalShots == 0) totalShots = 1;
-        float successRate = (float)scoreManager.GetComponent<ScoreManager>().RetrieveSuccessCount() / totalShots;
-        float multiplier = Unity.Mathematics.math.remap(0, 1, 1, 4, successRate);
-        startScore = (int)(startScore *  multiplier);
-        successMultiplier.text = "x" + multiplier.ToString();
+        if (totalShots == 0)
+        {
+            startScore = 0;
+            successMultiplier.text = "x0 - no presents fired!";
+        }
+        else
+        {
+            float successRate = (float)scoreManager.GetComponent<ScoreManager>().RetrieveSuccessCount() / totalShots;
+            float multiplier = Unity.Mathematics.math.remap(0, 1, 1, 4, successRate);
+            startScore = (int)(startScore * multiplier);
+            successMultiplier.text = "x" + multiplier.ToString();
+        }
+
+
 
         // Success multiplier appears
         anim.Play("AnimThree", 0, 0);

@@ -19,6 +19,8 @@ public class UISwap : MonoBehaviour
 
     [SerializeField] private int SelectedToyIdx = 1;
 
+    private AudioSource audioSource;
+
     private void Start() 
     {
         // display toys in default order
@@ -26,6 +28,8 @@ public class UISwap : MonoBehaviour
 
         // current selection should be middle toy, will always start as second toy
         currentSelection = toys[SelectedToyIdx];
+
+        audioSource = GetComponent<AudioSource>();
     }
 
     public void NextToy()
@@ -40,6 +44,8 @@ public class UISwap : MonoBehaviour
 
         // update toy display
         DisplayToys();
+
+        audioSource.Play();
 
         Debug.Log("SCROLL");
     }

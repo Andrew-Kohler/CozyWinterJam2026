@@ -21,6 +21,8 @@ public class PlanetRequestSpot : MonoBehaviour
 
     private string requestedCombinedID;
 
+    public bool Success;
+
     public delegate void OnRequestFulfilled(int points);
     [NoAutoStaticsCleanup]
     public static event OnRequestFulfilled onRequestFulfilled;
@@ -51,7 +53,9 @@ public class PlanetRequestSpot : MonoBehaviour
             // Change the material
             this.GetComponent<MeshRenderer>().SetMaterials(new List<Material>() { successMaterial });
             // Turn off collision
-            this.GetComponent<MeshCollider>().enabled = false;
+            this.GetComponent<BoxCollider>().enabled = false;
+
+            Success = true;
         }
         else
         {

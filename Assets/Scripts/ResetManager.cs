@@ -24,13 +24,17 @@ public class ResetManager : MonoBehaviour
     private GameObject gameManager;
     [SerializeField]
     private Animator countdown;
+    [SerializeField]
+    private Animator inventoryAnimated;
 
     [Header("Tutorial Utilities")]
     [SerializeField]
     private GameObject tutorialText;
+
+    private AudioSource audioSource;
     void Start()
     {
-        
+        audioSource = GetComponent<AudioSource>();
     }
 
     // Update is called once per frame
@@ -45,12 +49,11 @@ public class ResetManager : MonoBehaviour
         scoreManager.SetActive(false);
         timeManager.SetActive(false);
         firingManager.SetActive(false);
-        uiSwapLeft.SetActive(false);
-        uiSwapRight.SetActive(false);
         requestSpawner.SetActive(false);
-        inventory.SetActive(false);
         tutorialText.SetActive(false);
         gameManager.GetComponent<SelectionManager>().enabled = false;
+
+        StartCoroutine(DoDisableUtilitesSequence());
     }
 
     public void ResetAllUtilities()
@@ -84,38 +87,59 @@ public class ResetManager : MonoBehaviour
         StartCoroutine(DoEnableTutorialUtilities(timeToWait));
     }
 
+    private IEnumerator DoDisableUtilitesSequence()
+    {
+        inventoryAnimated.Play("LEave", 0, 0);
+        yield return new WaitForSeconds(.5f);
+
+        uiSwapLeft.SetActive(false);
+        uiSwapRight.SetActive(false);
+        inventory.SetActive(false);
+    }
+
     private IEnumerator DoEnableAllUtilities(float timeToWait)
     {
         yield return new WaitForSeconds(timeToWait);
 
+        gameManager.SetActive(true);
+        gameManager.GetComponent<SelectionManager>().enabled = true;
+        // Set these active before they're animated
+        uiSwapLeft.SetActive(true);
+        uiSwapRight.SetActive(true);
+        inventory.SetActive(true);
+
         countdown.Play("Count", 0, 0);
+        inventoryAnimated.Play("Appear", 0, 0);
+        audioSource.Play();
         yield return new WaitForSeconds(3.3f);
 
         strikeManager.SetActive(true);
         scoreManager.SetActive(true);
         timeManager.SetActive(true);
         firingManager.SetActive(true);
-        uiSwapLeft.SetActive(true);
-        uiSwapRight.SetActive(true);
         requestSpawner.SetActive(true);
-        inventory.SetActive(true);
-        gameManager.SetActive(true);
-        gameManager.GetComponent<SelectionManager>().enabled = true;
     }
 
     private IEnumerator DoEnableTutorialUtilities(float timeToWait)
     {
         yield return new WaitForSeconds(timeToWait);
 
+
+        // Set these active before they're animated
+        uiSwapLeft.SetActive(true);
+        uiSwapRight.SetActive(true);
+        inventory.SetActive(true);
+
         countdown.Play("Count", 0, 0);
+        inventoryAnimated.Play("Appear", 0, 0);
+        audioSource.Play();
         yield return new WaitForSeconds(3.3f);
 
         firingManager.SetActive(true);
         scoreManager.SetActive(true);        
-        uiSwapLeft.SetActive(true);
-        uiSwapRight.SetActive(true);
+
         requestSpawner.SetActive(true);
-        inventory.SetActive(true);
+
         gameManager.SetActive(true);
         gameManager.GetComponent<SelectionManager>().enabled = true;
         tutorialText.SetActive(true);
