@@ -12,6 +12,7 @@ public class SelectionManager : MonoBehaviour
     // For displaying the thing we just made
     [SerializeField] private Animator displayAnim;
     [SerializeField] private Image displayImage;
+    [SerializeField] private Inventory inven;
 
     public string _combinedID;
 
@@ -68,7 +69,7 @@ public class SelectionManager : MonoBehaviour
     {
         CombinedToyManager._combinedToys.TryGetValue(ID, out Sprite sprite);
 
-        if (sprite != null)
+        if (sprite != null && inven.GetItemCount() < 5)
         {
             // display sprite on screen 
             Debug.Log(_humanToySelect.currentSelection._ID + " + " + _alienToySelect.currentSelection._ID + " = " + ID);

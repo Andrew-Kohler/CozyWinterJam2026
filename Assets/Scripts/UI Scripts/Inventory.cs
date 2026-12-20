@@ -111,6 +111,11 @@ public class Inventory : MonoBehaviour
         return null;
     }
 
+    public int GetItemCount()
+    {
+        return _inventory.Count;
+    }
+
     private void OnEnable()
     {
         SelectionManager.onPresentCreated += AddToInventory;

@@ -26,6 +26,8 @@ public class ResetManager : MonoBehaviour
     private Animator countdown;
     [SerializeField]
     private Animator inventoryAnimated;
+    [SerializeField]
+    private PlayerAnimation gleep;
 
     [Header("Tutorial Utilities")]
     [SerializeField]
@@ -68,6 +70,7 @@ public class ResetManager : MonoBehaviour
         requestSpawner.SetActive(false);
         tutorialText.SetActive(false);
         gameManager.GetComponent<SelectionManager>().enabled = false;
+        gleep.ExitDeliveryMode();
 
         StartCoroutine(DoDisableUtilitesSequence());
     }
@@ -134,6 +137,7 @@ public class ResetManager : MonoBehaviour
         timeManager.SetActive(true);
         firingManager.SetActive(true);
         requestSpawner.SetActive(true);
+        gleep.EnterDeliveryMode();
     }
 
     private IEnumerator DoEnableTutorialUtilities(float timeToWait)
@@ -159,6 +163,7 @@ public class ResetManager : MonoBehaviour
         requestSpawner.SetActive(true);
 
         tutorialText.SetActive(true);
+        gleep.EnterDeliveryMode();
     }
 
     private IEnumerator DoFadeToClip(AudioClip clip)
